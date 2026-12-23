@@ -1,13 +1,13 @@
 # Quality intelligence: steel-plate defect classification
 
-[![CI](https://github.com/jesusrlgonzalez/steel-plates-quality-mlops/actions/workflows/ci.yml/badge.svg)](https://github.com/jesusrlgonzalez/steel-plates-quality-mlops/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/jesusrlgonzalez/steel-plates-quality-mlops)](https://github.com/jesusrlgonzalez/steel-plates-quality-mlops/releases)
+[![CI](https://github.com/jesusrlgonzalez/focus-steel-inspection/actions/workflows/ci.yml/badge.svg)](https://github.com/jesusrlgonzalez/focus-steel-inspection/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jesusrlgonzalez/focus-steel-inspection)](https://github.com/jesusrlgonzalez/focus-steel-inspection/releases)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](NOTICE)
 
 **English** · [Español](README.es.md)
 
-**[Live demo](https://huggingface.co/spaces/JesusRLGonzalez/steel-plates-quality-mlops)** | **[Project page](https://jesusrlgonzalez.github.io/steel-plates-quality-mlops/)**
+**[Live demo](https://huggingface.co/spaces/JesusRLGonzalez/steel-plates-quality-mlops)** | **[Project page](https://jesusrlgonzalez.github.io/focus-steel-inspection/)**
 
 > **Do you have this problem?** This repository is an open sample of the method. See [the problem and what I propose](https://jesusrlgonzalez.github.io/landing/soluciones/que-piezas-debe-revisar-una-persona/) or my [products and services](https://jesusrlgonzalez.github.io/landing/productos/) (Spanish).
 
@@ -92,7 +92,7 @@ This repository also absorbs the former `steel-plates-quality-bi` as its reporti
 Requires Python 3.13 (recorded environment: 3.13.7) and Git LFS.
 
 ```bash
-git clone https://github.com/jesusrlgonzalez/steel-plates-quality-mlops.git
+git clone https://github.com/jesusrlgonzalez/focus-steel-inspection.git
 cd steel-plates-quality-mlops
 git lfs pull
 python -m venv .venv

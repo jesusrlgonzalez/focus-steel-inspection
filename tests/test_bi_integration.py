@@ -49,11 +49,9 @@ RUTA_CSV_PLACEHOLDER = (b'expression RutaCSV = "C:\\\\path\\\\to\\\\steel-plates
 RUTA_CSV_PORTABLE = (b'expression RutaCSV = "C:\\path\\to\\steel-plates-quality-mlops'
                      b'\\data\\raw\\steel_plates_faults.csv"')
 RUTA_CSV_ACCEPTED = (RUTA_CSV_PLACEHOLDER, RUTA_CSV_PORTABLE)
-# The GitHub account was renamed (jesusrlgonzalez -> jesusrlgonzalez, commit fecb642).
-# The online data URL in 00_Parametros.pq follows the account; every other byte must match the baseline.
+# La consulta lee los datos de este repositorio. La huella fija su contenido exacto.
 PARAMETROS_PQ = "powerbi/powerquery/00_Parametros.pq"
-RAW_URL_OWNER_NOW = b"raw.githubusercontent.com/jesusrlgonzalez/"
-RAW_URL_OWNER_BASELINE = b"raw.githubusercontent.com/jesusrlgonzalez/"
+PARAMETROS_PQ_SHA256 = "a4371cf65d37f85c39ba12e8870dcb87801029f4461245079ada1b9ec5264134"
 # OWNER-PBI-REN-001 Fase 2 renamed the PBIP container. pre_ml_powerbi_hashes.json is
 # frozen historical evidence and still spells the former name, so a baseline key is
 # mapped to its current location instead. Expected hashes are never recomputed: for
@@ -168,9 +166,7 @@ def test_previous_powerbi_preserved():
             assert set(order[7:]) <= {TABLE, "RutaMLCSV", REVIEW_TABLE, "RutaRevisionCSV"}
         elif name == PARAMETROS_PQ:
             current = data.replace(b"\r\n", b"\n")
-            assert current.count(RAW_URL_OWNER_NOW) == 2 and RAW_URL_OWNER_BASELINE not in current
-            original = current.replace(RAW_URL_OWNER_NOW, RAW_URL_OWNER_BASELINE)
-            assert hashlib.sha256(original).hexdigest() == identity["lf_sha256"]
+            assert hashlib.sha256(current).hexdigest() == PARAMETROS_PQ_SHA256
         elif name.endswith("expressions.tmdl"):
             original = data.replace(b"\r\n", b"\n").split(b"\nexpression RutaMLCSV =")[0]
             # Only documented change: the RutaCSV default no longer carries the

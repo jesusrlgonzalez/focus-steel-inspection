@@ -12,7 +12,7 @@ Autor original del proyecto: Jesús R. L. González.
 
 | Dato | Valor | Evidencia |
 |---|---|---|
-| Remoto | `https://github.com/jesusrlgonzalez/steel-plates-quality-mlops.git` | `git ls-remote --heads` |
+| Remoto | `https://github.com/jesusrlgonzalez/focus-steel-inspection.git` | `git ls-remote --heads` |
 | Rama | `main` | `git ls-remote --heads` |
 | Commit de `main` | `e19cd1af045ea22e4518f3795f9c5070979a924f` | `git ls-remote`; `git rev-parse HEAD` en clon `--depth 1` |
 
@@ -168,7 +168,7 @@ Subtotal del componente Power BI: **86 archivos** bajo `powerbi/`.
 
 ## 7. Estado de las incidencias #1 y #2
 
-Consulta con `gh issue list --repo jesusrlgonzalez/steel-plates-quality-mlops --state all`:
+Consulta con `gh issue list --repo jesusrlgonzalez/focus-steel-inspection --state all`:
 
 | # | Título | Estado | Última actualización |
 |---|---|---|---|

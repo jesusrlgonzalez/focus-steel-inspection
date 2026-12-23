@@ -250,7 +250,7 @@ git format-patch main --stdout > "..\powerbi-canonical-naming.patch"
 
 # 2. Clonar el repositorio de verdad, en otra carpeta
 Set-Location "C:\Users\<USUARIO>\<CARPETA_DE_TRABAJO>"
-git clone https://github.com/jesusrlgonzalez/steel-plates-quality-mlops.git pr-work
+git clone https://github.com/jesusrlgonzalez/focus-steel-inspection.git pr-work
 Set-Location pr-work
 git lfs install
 
@@ -269,7 +269,7 @@ resuelve el problema, porque el parche sustituye ese puntero:
 
 ```powershell
 git -c filter.lfs.smudge= -c filter.lfs.process= -c filter.lfs.required=false `
-    clone https://github.com/jesusrlgonzalez/steel-plates-quality-mlops.git pr-work
+    clone https://github.com/jesusrlgonzalez/focus-steel-inspection.git pr-work
 ```
 
 ### 7.3 Contenido del Pull Request

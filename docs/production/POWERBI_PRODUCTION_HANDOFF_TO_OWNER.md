@@ -227,7 +227,7 @@ Set-Location "<REPO>"
 git format-patch main --stdout > "..\powerbi-canonical-naming.patch"
 
 # Si OWNER autoriza publicar la rama
-git remote add origin https://github.com/jesusrlgonzalez/steel-plates-quality-mlops.git
+git remote add origin https://github.com/jesusrlgonzalez/focus-steel-inspection.git
 git fetch origin main
 git push -u origin fix/powerbi-canonical-naming-pbix
 ```

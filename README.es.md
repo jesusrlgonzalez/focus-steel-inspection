@@ -2,7 +2,7 @@
 
 [English](README.md) · **Español**
 
-**[Demo en vivo](https://huggingface.co/spaces/JesusRLGonzalez/steel-plates-quality-mlops)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/steel-plates-quality-mlops/)**
+**[Demo en vivo](https://huggingface.co/spaces/JesusRLGonzalez/steel-plates-quality-mlops)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/focus-steel-inspection/)**
 
 > **¿Tienes este problema?** Este repositorio es una muestra abierta del método. Mira [el problema y lo que propongo](https://jesusrlgonzalez.github.io/landing/soluciones/que-piezas-debe-revisar-una-persona/) o mis [productos y servicios](https://jesusrlgonzalez.github.io/landing/productos/).
 
@@ -87,7 +87,7 @@ Este repositorio absorbe además al antiguo `steel-plates-quality-bi` como capa 
 Requiere Python 3.13 (entorno registrado: 3.13.7) y Git LFS.
 
 ```bash
-git clone https://github.com/jesusrlgonzalez/steel-plates-quality-mlops.git
+git clone https://github.com/jesusrlgonzalez/focus-steel-inspection.git
 cd steel-plates-quality-mlops
 git lfs pull
 python -m venv .venv

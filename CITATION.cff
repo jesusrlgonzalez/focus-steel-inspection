@@ -8,7 +8,7 @@ authors:
 license: Apache-2.0
 version: "1.7.0"
 date-released: "2026-11-17"
-repository-code: "https://github.com/jesusrlgonzalez/steel-plates-quality-mlops"
+repository-code: "https://github.com/jesusrlgonzalez/focus-steel-inspection"
 keywords:
   - quality intelligence
   - multiclass classification

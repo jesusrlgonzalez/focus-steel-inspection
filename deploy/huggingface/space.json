@@ -25,7 +25,7 @@
   ],
   "short_description": "Which inspection results a person should review; try yours",
   "summary": "Steel-plate defect cost and capability, or upload your inspection system's results with a human-reviewed sample: per-class confidence thresholds, review load and audit sample, computed in your browser.",
-  "repo": "steel-plates-quality-mlops",
+  "repo": "focus-steel-inspection",
   "license": "apache-2.0",
   "streamlitConfig": {
     "theme.base": "light",
