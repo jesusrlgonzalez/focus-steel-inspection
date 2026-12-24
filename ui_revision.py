@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from quality_ml import review_intake as ri, review_policy as rp, review_report as rr
+from quality_ml import review_curve as rc, review_intake as ri, review_policy as rp, review_report as rr
 
 NEGRO, LINEA, AMARILLO, ROJO = "#0E0F11", "#C9CDD1", "#FFD21F", "#D7261E"
 
@@ -47,6 +47,34 @@ def _bands_fig(df, r):
                       yaxis=dict(tickformat=".0%", gridcolor="#E9EBE7", range=[0, max(t["mean"].max(), corte) * 1.25]),
                       xaxis=dict(title="confianza del sistema"))
     return fig
+
+
+def _curve_fig(c, reviews):
+    fig = go.Figure()
+    fig.add_scatter(x=c["revisadas"], y=c["quedan_al_azar"], mode="lines", name="Revisar al azar", line=dict(color="#4A4E54", dash="dot", width=2),
+                    hovertemplate="%{x:,} revisadas: quedan %{y:,.0f}<extra>al azar</extra>")
+    fig.add_scatter(x=c["revisadas"], y=c["quedan"], mode="lines", name="Revisar primero lo dudoso", line=dict(color=NEGRO, width=3),
+                    hovertemplate="%{x:,} revisadas: quedan %{y:,.0f}<extra>lo dudoso primero</extra>")
+    fig.add_vline(x=reviews, line=dict(color=ROJO, dash="dash"), annotation_text="carga que elige la política",
+                  annotation_position="top left", annotation_font_color=ROJO)
+    fig.update_layout(height=360, margin=dict(l=60, r=10, t=40, b=50), plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF", font_color=NEGRO,
+                      font_family="Barlow, system-ui, sans-serif", legend=dict(orientation="h", y=1.12, x=0),
+                      yaxis=dict(title="errores sin ver", gridcolor="#E9EBE7", rangemode="tozero"), xaxis=dict(title="piezas revisadas por una persona"))
+    return fig
+
+
+def _curve_section(df, r):
+    st.markdown("**¿Cuánto baja el error con cada pieza revisada?**")
+    c = rc.curve(df, rp.weights(df)[0])
+    n, half, most = len(df), rc.needed(c, 0.5), rc.needed(c, 0.9)
+    st.markdown(f"Si empiezas por lo que más duda el sistema, encuentras la mitad de los errores con **{half:,} piezas** ({half / n:.0%}) "
+                f"y nueve de cada diez con **{most:,}** ({most / n:.0%}). Al azar harían falta {0.5 * n:,.0f} y {0.9 * n:,.0f}.")
+    st.plotly_chart(_curve_fig(c, r["politica"]["revisiones"]), theme=None)
+    e = rc.effort(c, max(1, round(n / 10)))
+    first, limit = e["piezas_por_error"].iloc[0], r["costos"].escape / r["costos"].revision
+    st.caption(f"En el primer bloque aparece un error cada {first:.1f} piezas; después, cada vez cuesta más encontrar el siguiente. Con tus costos "
+               f"conviene seguir mientras haga falta revisar menos de {limit:,.0f} piezas por error. La curva se estima con la muestra revisada: donde "
+               "marca cero no se vio ningún error, que no es lo mismo que no haberlo.")
 
 
 def render():
@@ -124,6 +152,8 @@ def render():
     if r["sesgo_muestra"] > 3:
         st.caption(f"La muestra revisada no es uniforme (una banda de confianza se revisó {r['sesgo_muestra']:.1f} veces más que otra); "
                    "se corrige con pesos por banda.")
+
+    _curve_section(df, r)
 
     lst = rp.review_list(df, r)
     d1, d2, d3 = st.columns(3)

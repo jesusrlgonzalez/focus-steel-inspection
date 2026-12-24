@@ -1,17 +1,54 @@
-# Quality intelligence: steel-plate defect classification
+# Focus: which parts need a human eye?
 
-[![CI](https://github.com/jesusrlgonzalez/focus-steel-inspection/actions/workflows/ci.yml/badge.svg)](https://github.com/jesusrlgonzalez/focus-steel-inspection/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/jesusrlgonzalez/focus-steel-inspection)](https://github.com/jesusrlgonzalez/focus-steel-inspection/releases)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](NOTICE)
+*English · [Español](README.es.md) · [Deutsch](README.de.md)*
 
-**English** · [Español](README.es.md)
+**[Try it](https://huggingface.co/spaces/JesusRLGonzalez/steel-plates-quality-mlops)** (Spanish) | **[Project page](https://jesusrlgonzalez.github.io/focus-steel-inspection/)**
 
-**[Live demo](https://huggingface.co/spaces/JesusRLGonzalez/steel-plates-quality-mlops)** | **[Project page](https://jesusrlgonzalez.github.io/focus-steel-inspection/)**
+**The question.** An automatic system classifies the defect on each steel plate, and sometimes it is wrong. Checking every plate costs too much. Which ones should a person look at?
 
-> **Do you have this problem?** This repository is an open sample of the method. See [the problem and what I propose](https://jesusrlgonzalez.github.io/landing/soluciones/que-piezas-debe-revisar-una-persona/) or my [products and services](https://jesusrlgonzalez.github.io/landing/productos/) (Spanish).
+**The answer: first the ones the system doubts most.** With 1,941 **real** plates, checking 1,027 (53 %) finds 9 out of 10 errors. At random it would take 1,747. Every plate already had a defect: the system says which type it is, not whether the part is good.
 
-**An industrial quality problem turned into measurable evidence: a data contract, scientific validation, a model evaluated once on an independent holdout, error analysis and Power BI decision support, all reproducible from this repository.**
+## How I thought about it
+
+1. **What it looked like.** I needed a system that was right more often.
+2. **What stopped me.** Even the best model fails on 82 of 389 plates it had never seen. What helps is not a system that never fails, but one that says when it is in doubt.
+3. **What I compared it with.** Checking everything, checking nothing and checking at random.
+4. **What I ruled out.** Promising zero errors. In the reviewed sample the curve reaches zero after 1,398 plates, but 7 errors remained that the sample did not see.
+5. **What I would do.** Keep checking while finding an error costs less than letting it through, and always audit part of what is accepted.
+
+In my dual apprenticeship in metalworking in Germany I learned to check my own work and to speak up when a correction was no longer mine to make. Here I ask the same of the system.
+
+## How much does the error drop with each part reviewed?
+
+The first errors are cheap to find. The last ones are not:
+
+| Plates reviewed, from most to least doubtful | Plates to look at per error found |
+|---|---:|
+| 1 to 200 | 2 |
+| 601 to 800 | 4 |
+| 1,001 to 1,200 | 8 |
+| 1,201 to 1,400 | 14 |
+| 1,401 to 1,600 | 67 |
+
+If a review costs MXN 40 and an error that reaches the customer costs 1,500, it pays to continue while it takes fewer than 38 plates to find one error. These costs are an example: in the demo, mode «Triaje de revisión», you enter yours and see the curve for your data. With the example, the demo uses only the 30 % reviewed and estimates 1,085 plates instead of 1,027.
+
+![Errors still unseen by number of parts reviewed](reports/figures/curva_revision.png)
+
+## What it would take in your company
+
+| You need | Detail |
+|---|---|
+| System results | Class and confidence for each part |
+| A reviewed sample | Chosen at random within each confidence level. At least 100 parts with 10 errors |
+| Two costs | What a review costs, and what an error that reaches the customer costs |
+
+**Does this happen where you work?** [Write to me](https://jesusrlgonzalez.github.io/landing/productos/) (Spanish).
+
+> **Provenance.** Version 2 of a personal project started in October 2026. The history keeps the original dates; author details were unified. The model, its metrics and the final evaluation are unchanged.
+
+---
+
+# Technical detail
 
 ## In one minute
 
@@ -93,7 +130,7 @@ Requires Python 3.13 (recorded environment: 3.13.7) and Git LFS.
 
 ```bash
 git clone https://github.com/jesusrlgonzalez/focus-steel-inspection.git
-cd steel-plates-quality-mlops
+cd focus-steel-inspection
 git lfs pull
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate

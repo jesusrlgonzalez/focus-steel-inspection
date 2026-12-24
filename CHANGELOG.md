@@ -6,6 +6,12 @@ the consumed holdout have not changed since v1.0.0.
 
 ## [Unreleased]
 
+### Added
+- `quality_ml.review_curve` and a chart in «Triaje de revisión»: how many errors remain unseen after each part a person reviews, starting with the least certain, compared with reviewing at random. On the 1,941 plates (out-of-sample predictions, 438 errors), 1,027 reviews find 90 % of the errors. A test records the limit: the reviewed sample shows no errors after 1,398 plates, and 7 remained.
+
+### Renamed
+- Repository renamed to `focus-steel-inspection`. The READMEs open with the question, the answer and how it was reached; a short German README was added. The package, the Docker image and the model manifest keep the name `steel-plates-quality-mlops`. Links to releases up to 1.3.0 were removed: they belong to the previous repository.
+
 ### Security
 - Browser demo (Hugging Face Space): the Python requirements are pinned (`plotly==7.1.0`, `scikit-learn==1.7.0`, `scipy==1.14.1`, `openpyxl==3.1.5`, `et-xmlfile==2.0.0`), so the code that runs next to an uploaded file no longer changes between visits.
 - The demo page sets a Content-Security-Policy whose `connect-src` only allows the page itself, jsDelivr and PyPI; it also applies to the Pyodide worker.
@@ -35,7 +41,7 @@ the consumed holdout have not changed since v1.0.0.
 
 ### Fixed
 - CI: `ubuntu-latest` moved to Ubuntu 26.04, where `actions/python-versions` publishes no Python 3.13.7 build. Jobs that pin 3.13.7 (the Docker base and the interpreter recorded in the artifact manifest) now run on `ubuntu-24.04`.
-- `test_previous_powerbi_preserved`: the account rename (`jesusrlgonzalez` → `jesusrlgonzalez`, commit fecb642) changed the online data URL in `powerbi/powerquery/00_Parametros.pq`. The test now accepts exactly that owner change and still requires every other byte to match the pre-ML baseline; the baseline hash is unchanged.
+- `test_previous_powerbi_preserved`: an earlier rename of the GitHub account changed the online data URL in `powerbi/powerquery/00_Parametros.pq`. The test now accepts exactly that owner change and still requires every other byte to match the pre-ML baseline; the baseline hash is unchanged.
 
 ## [1.5.0] - 2026-10-17
 
@@ -105,8 +111,3 @@ the consumed holdout have not changed since v1.0.0.
 - Frozen `tuned_random_forest`, evaluated once on the 389-row holdout: macro-F1 0.8147, balanced accuracy 0.8049, log-loss 0.6893.
 - Model Card, evidence pack and clean-clone reproducibility (122 tests).
 
-[1.3.0]: https://github.com/jesusrlgonzalez/focus-steel-inspection/compare/v1.2.1...v1.3.0
-[1.2.1]: https://github.com/jesusrlgonzalez/focus-steel-inspection/compare/v1.2.0...v1.2.1
-[1.2.0]: https://github.com/jesusrlgonzalez/focus-steel-inspection/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/jesusrlgonzalez/focus-steel-inspection/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/jesusrlgonzalez/focus-steel-inspection/releases/tag/v1.0.0

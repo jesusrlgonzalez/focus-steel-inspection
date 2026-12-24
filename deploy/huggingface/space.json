@@ -20,6 +20,7 @@
     "src/quality_ml/__init__.py",
     "src/quality_ml/review_intake.py",
     "src/quality_ml/review_policy.py",
+    "src/quality_ml/review_curve.py",
     "src/quality_ml/review_report.py",
     "examples/review_triage/inspeccion_placas.csv"
   ],

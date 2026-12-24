@@ -1,12 +1,54 @@
-# Inteligencia de calidad: clasificación de defectos en placas de acero
+# Focus: ¿qué piezas debe ver una persona?
 
-[English](README.md) · **Español**
+*[English](README.md) · Español · [Deutsch](README.de.md)*
 
-**[Demo en vivo](https://huggingface.co/spaces/JesusRLGonzalez/steel-plates-quality-mlops)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/focus-steel-inspection/)**
+**[Pruébalo](https://huggingface.co/spaces/JesusRLGonzalez/steel-plates-quality-mlops)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/focus-steel-inspection/)**
 
-> **¿Tienes este problema?** Este repositorio es una muestra abierta del método. Mira [el problema y lo que propongo](https://jesusrlgonzalez.github.io/landing/soluciones/que-piezas-debe-revisar-una-persona/) o mis [productos y servicios](https://jesusrlgonzalez.github.io/landing/productos/).
+**La pregunta.** Un sistema automático clasifica el defecto de cada placa de acero y a veces se equivoca. Revisarlas todas cuesta demasiado. ¿Cuáles debe ver una persona?
 
-**Un problema industrial de calidad convertido en evidencia medible: contrato de datos, validación científica, un modelo evaluado una sola vez sobre un holdout independiente, análisis de errores y apoyo a la decisión en Power BI, todo reproducible desde este repositorio.**
+**La respuesta: primero las que más hacen dudar al sistema.** Con 1,941 placas **reales**, revisar 1,027 (53 %) encuentra 9 de cada 10 errores. Al azar harían falta 1,747. Todas las placas ya tenían un defecto: el sistema dice de qué tipo es, no si la pieza es buena.
+
+## Cómo lo pensé
+
+1. **Lo que parecía.** Había que conseguir un sistema que acertara más.
+2. **Lo que me detuvo.** Aun el mejor modelo falla en 82 de 389 placas que nunca había visto. Lo útil no es que nunca falle, sino que avise cuándo duda.
+3. **Contra qué lo comparé.** Contra revisar todo, no revisar nada y revisar al azar.
+4. **Lo que descarté.** Prometer cero errores. Con la muestra revisada, la curva llega a cero después de 1,398 placas, pero quedaban 7 errores que esa muestra no vio.
+5. **Lo que haría.** Seguir revisando mientras encontrar un error cueste menos que dejarlo pasar, y auditar siempre una parte de lo aceptado.
+
+En mi formación dual en Alemania, en metalmecánica, aprendí a revisar mi propio trabajo y a avisar cuando una corrección ya no me correspondía. Aquí le pido lo mismo al sistema.
+
+## ¿Cuánto baja el error con cada pieza revisada?
+
+Los primeros errores salen baratos. Los últimos, no:
+
+| Placas revisadas, de la más dudosa a la más segura | Placas que hay que ver por cada error |
+|---|---:|
+| 1 a 200 | 2 |
+| 601 a 800 | 4 |
+| 1,001 a 1,200 | 8 |
+| 1,201 a 1,400 | 14 |
+| 1,401 a 1,600 | 67 |
+
+Si una revisión cuesta 40 pesos y un error que llega al cliente 1,500, conviene seguir mientras haga falta ver menos de 38 placas por error. Los costos son un ejemplo: en la demo, modo «Triaje de revisión», pones los tuyos y ves la curva con tus datos. Con el ejemplo, la demo solo usa el 30 % revisado y estima 1,085 placas en lugar de 1,027.
+
+![Errores sin ver según las piezas revisadas](reports/figures/curva_revision.png)
+
+## Qué haría falta en tu empresa
+
+| Necesitas | Detalle |
+|---|---|
+| Resultados del sistema | Clase y confianza de cada pieza |
+| Una muestra revisada | Elegida al azar en cada nivel de confianza. Mínimo 100 piezas con 10 errores |
+| Dos costos | Lo que cuesta una revisión y lo que cuesta un error que llega al cliente |
+
+**¿Esto te pasa en tu trabajo?** [Escríbeme](https://jesusrlgonzalez.github.io/landing/productos/).
+
+> **Procedencia.** Versión 2 de un proyecto propio iniciado en octubre de 2026. El historial conserva las fechas originales; se unificaron los datos del autor. El modelo, sus métricas y la evaluación final no cambian.
+
+---
+
+# Detalle técnico
 
 ## En un minuto
 
@@ -88,7 +130,7 @@ Requiere Python 3.13 (entorno registrado: 3.13.7) y Git LFS.
 
 ```bash
 git clone https://github.com/jesusrlgonzalez/focus-steel-inspection.git
-cd steel-plates-quality-mlops
+cd focus-steel-inspection
 git lfs pull
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate

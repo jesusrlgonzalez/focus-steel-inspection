@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steel-plate defect classification | Jesús R. L. González</title>
-<meta name="description" content="Seven defect types, 27 measurements per plate. A frozen model classifies the defect, and a review rule decides which predictions go to an inspector.">
-<meta property="og:title" content="Which defect does each steel plate have, and when should a person check?">
-<meta property="og:description" content="0.815 macro-F1 classifying the defect type of 389 already-defective plates never used to build the model">
+<meta name="description" content="An automatic system classifies the defect on each steel plate. A person checks first the ones it doubts most.">
+<meta property="og:title" content="Which parts need a human eye?">
+<meta property="og:description" content="Reviewing the most doubtful 53 % of the plates finds 9 out of 10 errors">
 <meta property="og:image" content="https://jesusrlgonzalez.github.io/focus-steel-inspection/figures/decisiones.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 /* Señal de campo: tokens del archivo de Figma «Predix · MVP 3», propuesta B */
 :root{--blanco:#FFFFFF;--negro-senal:#0E0F11;--amarillo-vial:#FFD21F;--agotado:#D7261E;--a-favor:#1F7A3D;--gris-texto:#4A4E54;--linea:#C9CDD1;--fondo:#F6F7F5;--salida:cubic-bezier(.2,.8,.2,1);color-scheme:light}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:var(--blanco);color:var(--negro-senal);font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.55;font-variant-numeric:tabular-nums}
 a{color:var(--negro-senal);text-underline-offset:.18em;text-decoration-thickness:1.5px}
 a:focus-visible,.btn:focus-visible{outline:2px solid var(--negro-senal);outline-offset:2px;box-shadow:0 0 0 5px var(--amarillo-vial);border-radius:4px}
@@ -68,15 +68,16 @@ footer a{font-weight:600}
 <main>
 <div class="hero">
 <div>
-<h1>Which defect does each steel plate have, and when should a person check?</h1>
-<p class="lead">Seven defect types, 27 measurements per plate. A frozen model classifies the defect, and a review rule decides which predictions go to an inspector.</p>
+<h1>Which parts need a human eye?</h1>
+<p class="lead">An automatic system classifies the defect on each steel plate. A person checks first the ones it doubts most.</p>
 <div class="actions"><a class="btn primary" href="https://huggingface.co/spaces/JesusRLGonzalez/steel-plates-quality-mlops">Open the live demo</a><a class="btn secondary" href="https://github.com/jesusrlgonzalez/focus-steel-inspection">Read the code</a></div>
 </div>
-<div class="tagbox"><p class="tag"><span class="value">0.815</span><span class="label">macro-F1 classifying the defect type of 389 already-defective plates never used to build the model</span><span class="note">Evaluated once on an independent holdout</span></p></div>
+<div class="tagbox"><p class="tag"><span class="value">9 of 10</span><span class="label">errors found by reviewing 53 % of the plates, the most doubtful first</span><span class="note">1,941 real plates, all already defective. At random it would take 90 %</span></p></div>
 </div>
-<section aria-labelledby="result"><h2 id="result">What the result means</h2><dl class="facts"><div><dt>Review queue</dt><dd>Confidence below 0.80 goes to review: 81 of the 82 errors land there</dd></div><div><dt>Cost per 1,000 plates</dt><dd>750 review units vs 1,000 for reviewing everything, if a miss costs 10 reviews</dd></div><div><dt>Monitoring</dt><dd>Unit changes and camera recalibration are flagged against the training plates</dd></div><div><dt>Delivery</dt><dd>SQL data contract, ONNX export, Docker and a Power BI layer</dd></div></dl></section>
+<section aria-labelledby="result"><h2 id="result">What the result means</h2><dl class="facts"><div><dt>Model</dt><dd>Macro-F1 0.815 on 389 plates evaluated once</dd></div><div><dt>When to stop</dt><dd>At first, one error every 2 plates; between 1,401 and 1,600, one every 67</dd></div><div><dt>Review queue</dt><dd>Confidence below 0.80 goes to review: 81 of the 82 errors land there</dd></div><div><dt>Cost per 1,000 plates</dt><dd>750 review units vs 1,000 for reviewing everything, if a miss costs 10 reviews</dd></div><div><dt>Monitoring</dt><dd>Unit changes and camera recalibration are flagged against the training plates</dd></div><div><dt>Delivery</dt><dd>SQL data contract, ONNX export, Docker and a Power BI layer</dd></div></dl></section>
+<section aria-labelledby="curve"><h2 id="curve">Each extra review finds less</h2><figure><img src="figures/curva_revision.png" alt="Errors still unseen by number of parts reviewed: most doubtful first against random order" loading="lazy"><figcaption>Real plates, predictions made without seeing the label. The chart is labelled in Spanish.</figcaption></figure></section>
 <section aria-labelledby="chart"><h2 id="chart" class="visually-plain">The main chart</h2><figure><img src="figures/decisiones.png" alt="Dashboard with the recommended action by defect type" loading="lazy"><figcaption>Decision view of the quality-intelligence layer: action by defect type, with the ISO 9001 clause each own rule is aligned with (rules not audited).</figcaption></figure></section>
-<section class="two"><div><h2>How the decision was made</h2><ol><li>Data contract and leakage audit on the public dataset.</li><li>Stratified split; cross-validation on training only.</li><li>Baseline, candidates and controlled tuning; model frozen before the holdout.</li><li>One holdout evaluation, error analysis and an assumption-based review policy.</li></ol></div><div><h2>What it does not claim</h2><ul><li>Every plate in the data is already defective: it classifies defects, it does not predict them.</li><li>The 0.80 review threshold is development-only and not validated prospectively.</li><li>Costs are assumptions you supply, not plant data.</li></ul><p><a href="https://github.com/jesusrlgonzalez/focus-steel-inspection/blob/main/MODEL_CARD.md">Model Card</a> and full evidence in the repository.</p></div></section>
+<section class="two"><div><h2>How the decision was made</h2><ol><li>Data contract and leakage audit on the public dataset.</li><li>Stratified split; cross-validation on training only.</li><li>Baseline, candidates and controlled tuning; model frozen before the holdout.</li><li>One holdout evaluation, error analysis and an assumption-based review policy.</li></ol></div><div><h2>What it does not claim</h2><ul><li>Every plate in the data is already defective: it classifies defects, it does not predict them.</li><li>The 0.80 review threshold is development-only and not validated prospectively.</li><li>Costs are assumptions you supply, not plant data.</li><li>Zero errors: the reviewed sample showed none after 1,398 plates, and 7 remained.</li></ul><p><a href="https://github.com/jesusrlgonzalez/focus-steel-inspection/blob/main/MODEL_CARD.md">Model Card</a> and full evidence in the repository.</p></div></section>
 <section><div class="demo"><div><h2>Try it</h2><p>Explore defect cost, capability and the recommended action by defect type.</p></div><a class="btn primary" href="https://huggingface.co/spaces/JesusRLGonzalez/steel-plates-quality-mlops">Open the live demo</a></div></section>
 </main>
 <footer><p>Do you have this problem in your company? <a href="https://jesusrlgonzalez.github.io/landing/soluciones/que-piezas-debe-revisar-una-persona/">See what I propose</a> or my <a href="https://jesusrlgonzalez.github.io/landing/productos/">products and services</a> (in Spanish).</p><p>Other projects</p><ul><li><a href="https://jesusrlgonzalez.github.io/aps-failure-intelligence/">APS failure triage</a></li><li><a href="https://jesusrlgonzalez.github.io/predictive-maintenance-survival-cmapss/">Condition-based maintenance</a></li><li><a href="https://jesusrlgonzalez.github.io/predictive-quality-mlops/">Predictive quality on SECOM</a></li><li><a href="https://jesusrlgonzalez.github.io/scrap-copq-analytics/">Scrap and cost of poor quality</a></li><li><a href="https://jesusrlgonzalez.github.io/predix/">Demand and inventory for grocery stores</a></li></ul><p>Jesús R. L. González, data scientist in manufacturing operations and quality.</p></footer>
