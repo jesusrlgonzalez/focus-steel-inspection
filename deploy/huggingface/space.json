@@ -1,0 +1,48 @@
+{
+  "title": "Steel-plate defect quality",
+  "emoji": "🏭",
+  "colorFrom": "blue",
+  "colorTo": "gray",
+  "entrypoint": "streamlit_app.py",
+  "requirements": [
+    "plotly==7.1.0",
+    "scikit-learn==1.7.0",
+    "scipy==1.14.1",
+    "openpyxl==3.1.5",
+    "et-xmlfile==2.0.0"
+  ],
+  "include": [
+    "streamlit_app.py",
+    "estilo.py",
+    "ui_revision.py",
+    "qbi",
+    "data/model",
+    "src/quality_ml/__init__.py",
+    "src/quality_ml/review_intake.py",
+    "src/quality_ml/review_policy.py",
+    "src/quality_ml/review_curve.py",
+    "src/quality_ml/review_report.py",
+    "examples/review_triage/inspeccion_placas.csv"
+  ],
+  "short_description": "Which inspection results a person should review; try yours",
+  "summary": "Steel-plate defect cost and capability, or upload your inspection system's results with a human-reviewed sample: per-class confidence thresholds, review load and audit sample, computed in your browser.",
+  "repo": "focus-steel-inspection",
+  "license": "apache-2.0",
+  "streamlitConfig": {
+    "theme.base": "light",
+    "theme.primaryColor": "#0E0F11",
+    "theme.backgroundColor": "#FFFFFF",
+    "theme.secondaryBackgroundColor": "#F6F7F5",
+    "theme.textColor": "#0E0F11",
+    "theme.redColor": "#D7261E",
+    "theme.greenColor": "#1F7A3D",
+    "theme.yellowColor": "#FFD21F",
+    "theme.grayColor": "#4A4E54",
+    "theme.linkColor": "#0E0F11",
+    "theme.borderColor": "#C9CDD1",
+    "theme.showWidgetBorder": true,
+    "theme.baseRadius": "4px",
+    "theme.buttonRadius": "6px",
+    "theme.dataframeHeaderBackgroundColor": "#F6F7F5"
+  }
+}
